@@ -1,0 +1,193 @@
+
+<div class="workspace">
+    <!-- Left Side: Main Data Table -->
+    <div class="table-container">
+        <h3>📊 Main Data Table</h3>
+        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Item</th>
+      <th>Price (Rs)</th>
+      <th>Quantity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Apple</td>
+      <td>100</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>Banana</td>
+      <td>40</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>Orange</td>
+      <td>80</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Grapes</td>
+      <td>150</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+    <!-- Right Side: Interactive Calculator -->
+    <div class="calculator-container">
+        <h3>🔢 Quick Calculator</h3>
+        <div id="calculator">
+            <input type="text" id="calc-display" readonly>
+            <div class="calc-row">
+                <button class="btn clear" onclick="clearDisplay()">C</button>
+                <button class="btn" onclick="appendValue('/')">/</button>
+            </div>
+            <div class="calc-row">
+                <button class="btn" onclick="appendValue('7')">7</button>
+                <button class="btn" onclick="appendValue('8')">8</button>
+                <button class="btn" onclick="appendValue('9')">9</button>
+                <button class="btn" onclick="appendValue('*')">*</button>
+            </div>
+            <div class="calc-row">
+                <button class="btn" onclick="appendValue('4')">4</button>
+                <button class="btn" onclick="appendValue('5')">5</button>
+                <button class="btn" onclick="appendValue('6')">6</button>
+                <button class="btn" onclick="appendValue('-')">-</button>
+            </div>
+            <div class="calc-row">
+                <button class="btn" onclick="appendValue('1')">1</button>
+                <button class="btn" onclick="appendValue('2')">2</button>
+                <button class="btn" onclick="appendValue('3')">3</button>
+                <button class="btn" onclick="appendValue('+')">+</button>
+            </div>
+            <div class="calc-row">
+                <button class="btn double" onclick="appendValue('0')">0</button>
+                <button class="btn" onclick="appendValue('.')">.</button>
+                <button class="btn equal" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.workspace {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-start;
+    background-color: #f8f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    gap: 20px;
+}
+
+.table-container {
+    flex: 1.2;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #34495e;
+    color: white;
+}
+
+.calculator-container {
+    flex: 0.8;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 280px;
+}
+
+#calculator {
+    background-color: #2c3e50;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#calc-display {
+    width: 100%;
+    height: 45px;
+    background-color: #ecf0f1;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    text-align: right;
+    padding: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.btn {
+    flex: 1;
+    height: 40px;
+    margin: 2px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #34495e;
+    color: white;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #4e6a85;
+}
+
+.btn.clear {
+    background-color: #e74c3c;
+}
+
+.btn.equal {
+    background-color: #2ecc71;
+}
+
+.double {
+    flex: 2;
+}
+</style>
+
+<script>
+function appendValue(val) {
+    document.getElementById('calc-display').value += val;
+}
+function clearDisplay() {
+    document.getElementById('calc-display').value = '';
+}
+function calculate() {
+    try {
+        var expression = document.getElementById('calc-display').value;
+        var result = eval(expression);
+        document.getElementById('calc-display').value = result;
+    } catch(err) {
+        document.getElementById('calc-display').value = 'Error';
+    }
+}
+</script>
